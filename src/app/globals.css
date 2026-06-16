@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand gradient — Option A: Indigo -> Violet -> Fuchsia */
+    --brand-1: 99 102 241; /* #6366F1 */
+    --brand-2: 139 92 246; /* #8B5CF6 */
+    --brand-3: 217 70 239; /* #D946EF */
+
+    /* Light mode neutrals */
+    --bg: 248 250 252; /* #F8FAFC */
+    --surface: 255 255 255; /* #FFFFFF */
+    --surface-2: 241 245 249; /* #F1F5F9 */
+    --fg: 15 23 42; /* #0F172A */
+    --muted: 100 116 139; /* #64748B */
+    --border: 226 232 240; /* #E2E8F0 */
+  }
+
+  .dark {
+    /* Dark mode neutrals */
+    --bg: 10 10 15; /* #0A0A0F */
+    --surface: 17 24 39; /* #111827 */
+    --surface-2: 31 41 55; /* #1F2937 */
+    --fg: 248 250 252; /* #F8FAFC */
+    --muted: 148 163 184; /* #94A3B8 */
+    --border: 51 65 85; /* #334155 */
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgb(var(--brand-2) / 0.3);
+  }
+
+  /* Honor reduced-motion preferences for everyone. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-content {
+    @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
+  }
+
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  .gradient-border {
+    position: relative;
+    background-clip: padding-box;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-bg focus-visible:ring-2 focus-visible:ring-brand-2;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 focus-ring disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-gradient text-white shadow-lg shadow-brand-2/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-2/40;
+  }
+
+  .btn-secondary {
+    @apply btn border border-border bg-surface text-foreground hover:-translate-y-0.5 hover:border-brand-2/50 hover:shadow-md;
+  }
+
+  .card {
+    @apply rounded-card border border-border bg-surface transition-all duration-200;
+  }
+}
